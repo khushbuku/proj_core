@@ -21,10 +21,59 @@ view: ecommerce_table {
     sql: ${TABLE}.product_brand ;;
   }
   dimension: product_category {
+
     type: string
     sql: ${TABLE}.product_category ;;
   }
+
+parameter: categories{
+  type: string
+  allowed_value: {
+    label: "Jurisdiction"
+    value: "jurisdiction"
+  }
+  allowed_value: {
+    label: "Substation"
+    value: "substation"
+  }
+  allowed_value: {
+    label: "Feeder"
+    value: "feeder"
+  }
+  allowed_value: {
+    label: "Transformer"
+    value: "transformer"
+  }
+  allowed_value: {
+    label: "Rate Code"
+    value: "rate_code"
+  }
+  allowed_value: {
+    label: "Zip Code"
+    value: "zip_code"
+  }
+  allowed_value: {
+    label: "Voltage Rating"
+    value: "voltage_rating"
+  }
+}
+
   dimension: product_department {
+    label: "{% if categories._parameter_value == \"'jurisdiction'\" %}
+    JURISDICTION NAME
+    {% elsif categories._parameter_value == \"'substation'\" %}
+    SUBSTATION NAME
+    {% elsif categories._parameter_value == \"'feeder'\" %}
+    FEEDER NAME
+    {% elsif categories._parameter_value == \"'transformer'\" %}
+    TRANSFORMER NAME
+    {% elsif categories._parameter_value == \"'rate_code'\" %}
+    RATECODE
+    {% elsif categories._parameter_value == \"'zip_code'\" %}
+    ZIPCODE
+    {% elsif categories._parameter_value == \"'voltage_rating'\" %}
+    VOLTAGERATING
+    {% endif %}"
     type: string
     sql: ${TABLE}.product_department ;;
   }
